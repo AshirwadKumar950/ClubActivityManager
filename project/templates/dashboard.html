@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Club Activity Manager - Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #cbd5e1;
+        }
+
+        /* Main Section */
+        .container {
+            padding: 40px;
+            text-align: center;
+            flex: 1; /* Push footer down */
+        }
+
+        .container h1 {
+            margin-bottom: 40px;
+        }
+
+        .clubs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .card button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            border: none;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>Club Manager</h2>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Welcome to Club Activity Manager</h1>
+
+        <div class="clubs">
+
+            
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/codeClub.jpg') }}" alt="Coding Club">
+                <div class="card-content">
+                    <div>
+                        <h3>Coding Club</h3>
+                        <p>Participate in hackathons and coding contests.</p>
+                    </div>
+                    <button>Join Club</button>
+                </div>
+            </div>
+
+            
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/danceClub.jpeg') }}" alt="Dance Club">
+                <div class="card-content">
+                    <div>
+                        <h3>Dance Club</h3>
+                        <p>Show your talent in college cultural events.</p>
+                    </div>
+                    <button>Join Club</button>
+                </div>
+            </div>
+
+           
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/musicClub.jpeg') }}" alt="Music Club">
+                <div class="card-content">
+                    <div>
+                        <h3>Music Club</h3>
+                        <p>Perform in music festivals and competitions.</p>
+                    </div>
+                    <button>Join Club</button>
+                </div>
+            </div>
+
+            
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/photographyClub.jpeg') }}" alt="Photography Club">
+                <div class="card-content">
+                    <div>
+                        <h3>Photography Club</h3>
+                        <p>Capture moments and participate in exhibitions.</p>
+                    </div>
+                    <button>Join Club</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/sportsClub.jpeg') }}" alt="Sports Club">
+                <div class="card-content">
+                    <div>
+                        <h3>Sports Club</h3>
+                        <p>Compete in inter-college tournaments.</p>
+                    </div>
+                    <button>Join Club</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Club Activity Manager | All Rights Reserved
+    </footer>
+
+</body>
+</html>

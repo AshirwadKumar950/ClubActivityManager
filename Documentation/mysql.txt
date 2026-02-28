@@ -1,0 +1,112 @@
+1.Creating the database
+CREATE database club_manager;
+use club_manager;
+
+
+2. Creating table schemas and enterring some values 
+
+CREATE TABLE clubs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT NOT NULL,
+    image_path VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO clubs (name, description, image_path) VALUES
+('Coding Club', 'Programming contests and hackathons', 'uploads/clubs/coding.jpg'),
+('Robotics Club', 'Robotics building and automation projects', 'uploads/clubs/robotics.jpg'),
+('Music Club', 'Band performances and music events', 'uploads/clubs/music.jpg');
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    club_id INT NULL,
+    completed_activities INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (club_id) 
+    REFERENCES clubs(id)
+    ON DELETE SET NULL
+);
+
+
+INSERT INTO students (name, email, password, club_id) VALUES
+('Ashirwad', 'ashirwad@email.com', 'hashed_password1', 1),
+('Rahul', 'rahul@email.com', 'hashed_password2', 2),
+('Priya', 'priya@email.com', 'hashed_password3', NULL);
+
+
+CREATE TABLE activities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    club_id INT NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    start_time DATETIME NOT NULL,
+    end_time DATETIME NOT NULL,
+    status ENUM('upcoming', 'ongoing', 'finished') DEFAULT 'upcoming',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CHECK (end_time > start_time),
+
+    FOREIGN KEY (club_id)
+    REFERENCES clubs(id)
+    ON DELETE CASCADE
+);
+
+
+INSERT INTO activities (club_id, name, description, start_time, end_time, status) VALUES
+(1, 'Hackathon 2026', '24 hour coding challenge',
+ '2026-03-10 10:00:00', '2026-03-11 10:00:00', 'upcoming'),
+
+(2, 'Robot Wars', 'Autonomous robot battle',
+ '2026-03-15 14:00:00', '2026-03-15 18:00:00', 'upcoming'),
+
+(3, 'Music Fest', 'Live band performances',
+ '2026-03-20 17:00:00', '2026-03-20 20:00:00', 'upcoming');
+ 
+ 
+ CREATE TABLE activity_participants (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    completed BOOLEAN DEFAULT FALSE,
+    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE (student_id, activity_id),
+
+    FOREIGN KEY (student_id)
+    REFERENCES students(id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (activity_id)
+    REFERENCES activities(id)
+    ON DELETE CASCADE
+);
+
+
+
+INSERT INTO activity_participants (student_id, activity_id) VALUES
+(1, 1),
+(2, 2),
+(1, 3);
+
+
+
+3. Adding a trigger to update the values when a a updation is done on active_participation table
+DELIMITER //
+
+CREATE TRIGGER increase_completed_count
+AFTER UPDATE ON activity_participants
+FOR EACH ROW
+BEGIN
+    IF NEW.completed = TRUE AND OLD.completed = FALSE THEN
+        UPDATE students
+        SET completed_activities = completed_activities + 1
+        WHERE id = NEW.student_id;
+    END IF;
+END//
+
+DELIMITER ;
