@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Club Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: url("{{ url_for('static', filename='images/graphicEra1.jpg') }}") no-repeat center center/cover;
+        }
+
+        /* Blue Overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 58, 138, 0.75);
+            z-index: 0;
+        }
+
+        nav {
+            position: relative;
+            z-index: 1;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul li a:hover {
+            color: #cbd5e1;
+        }
+
+        .register-wrapper {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            padding: 40px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .container h2 {
+            margin-bottom: 25px;
+            color: #1e3a8a;
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #2563eb;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .footer-text a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Club Manager</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('student_login') }}">Login</a></li>
+    </ul>
+</nav>
+
+<div class="register-wrapper">
+    <div class="container">
+        <h2>Register</h2>
+
+        <!-- Proper Flask Form -->
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="input-box">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="student_id" placeholder="Enter Student ID" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Create Password" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+
+            <button class="btn" type="submit">Register</button>
+
+        </form>
+
+        <div class="footer-text">
+            Already have an account? 
+            <a href="{{ url_for('student_login') }}">Login</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Club Activity Manager | All Rights Reserved
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Activities</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 1200px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.8);
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #00c851;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        th {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .flash {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Manage Activities</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- ADD ACTIVITY -->
+    <div class="section">
+        <h3>Add Activity</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="add">
+
+            <select name="club_id" required>
+                <option value="">Select Club</option>
+                {% for club in clubs %}
+                    <option value="{{ club.club_id }}">{{ club.name }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="name" placeholder="Activity Name" required>
+            <input type="text" name="description" placeholder="Description" required>
+
+            <label>Start Time</label>
+            <input type="datetime-local" name="start_time" required>
+
+            <label>End Time</label>
+            <input type="datetime-local" name="end_time" required>
+
+            <button type="submit" class="add-btn">Add Activity</button>
+        </form>
+    </div>
+
+    <!-- REMOVE ACTIVITY -->
+    <div class="section">
+        <h3>Remove Activity</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="remove">
+            <input type="number" name="activity_id" placeholder="Enter Activity ID" required>
+            <button type="submit" class="remove-btn">Remove Activity</button>
+        </form>
+    </div>
+
+    <!-- LIST -->
+    <div class="section">
+        <h3>All Activities</h3>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Club</th>
+                <th>Name</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+
+            {% for activity in activities %}
+            <tr>
+                <td>{{ activity.activity_id }}</td>
+                <td>{{ activity.club.name }}</td>
+                <td>{{ activity.name }}</td>
+                <td>{{ activity.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ activity.end_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <a href="{{ url_for('admin') }}" class="back-link">← Back to Admin</a>
+
+</div>
+
+</body>
+</html>

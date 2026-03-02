@@ -2,7 +2,6 @@
 CREATE database club_manager;
 use club_manager;
 
-
 2. Creating table schemas and enterring some values 
 
 CREATE TABLE clubs (
@@ -110,3 +109,7 @@ BEGIN
 END//
 
 DELIMITER ;
+
+
+
+

@@ -1,0 +1,129 @@
+CREATE database club_manager;
+use club_manager;
+
+CREATE TABLE clubs (
+    club_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT NOT NULL,
+    image_path VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+select * from clubs;
+
+SET SQL_SAFE_UPDATES = 0;
+INSERT INTO clubs (name, description, image_path) VALUES
+('Coding Club', 'Programming contests and hackathons', 'images/codeClub.jpg'),
+('Robotics Club', 'Robotics building and automation projects', 'images/roboticsClub.png'),
+('Music Club', 'Band performances and music events', 'images/musicClub.jpeg');
+
+INSERT INTO clubs (name, description, image_path) VALUES
+('Hacking Club', 'Ethical Hacking Club ', 'images/hackingClub.jpg');
+
+
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    club_id INT NULL,
+    completed_activities INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (club_id) 
+    REFERENCES clubs(club_id)
+    ON DELETE SET NULL
+);
+
+select * from students;
+-- DELETE FROM students;
+-- INSERT INTO students (student_id, name, email, password, club_id) VALUES
+-- (2023737,'Ashirwad', 'ashirwad@email.com', 'hashed_password1', 1),
+-- (2023587,'Rahul', 'rahul@email.com', 'hashed_password2', 2),
+-- (2023735,'Priya', 'priya@email.com', 'hashed_password3', NULL);
+
+
+CREATE TABLE activities (
+    activity_id INT AUTO_INCREMENT PRIMARY KEY,
+    club_id INT NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    start_time DATETIME NOT NULL,
+    end_time DATETIME NOT NULL,
+    status ENUM('upcoming', 'ongoing', 'finished') DEFAULT 'upcoming',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CHECK (end_time > start_time),
+
+    FOREIGN KEY (club_id)
+    REFERENCES clubs(club_id)
+    ON DELETE CASCADE
+);
+
+select * from activities;
+INSERT INTO activities (club_id, name, description, start_time, end_time, status) VALUES
+(1, 'Hackathon 2026', '24 hour coding challenge',
+ '2026-03-10 10:00:00', '2026-03-11 10:00:00', 'upcoming'),
+
+(2, 'Robot Wars', 'Autonomous robot battle',
+ '2026-03-15 14:00:00', '2026-03-15 18:00:00', 'upcoming'),
+
+(3, 'Music Fest', 'Live band performances',
+ '2026-03-20 17:00:00', '2026-03-20 20:00:00', 'upcoming');
+ 
+ 
+ CREATE TABLE activity_participants (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    completed BOOLEAN DEFAULT FALSE,
+    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE (student_id, activity_id),
+
+    FOREIGN KEY (student_id)
+    REFERENCES students(student_id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (activity_id)
+    REFERENCES activities(activity_id)
+    ON DELETE CASCADE
+);
+
+
+select * from activity_participants;
+INSERT INTO activity_participants (student_id, activity_id) VALUES
+(2023737, 1),
+(2023587, 2),
+(2023735, 3);
+
+
+DELIMITER //
+
+CREATE TRIGGER update_completed_count
+AFTER UPDATE ON activity_participants
+FOR EACH ROW
+BEGIN
+    -- If changed from FALSE to TRUE → increment
+    IF NEW.completed = TRUE AND OLD.completed = FALSE THEN
+        UPDATE students
+        SET completed_activities = completed_activities + 1
+        WHERE student_id = NEW.student_id;
+    END IF;
+
+    -- If changed from TRUE to FALSE → decrement
+    IF NEW.completed = FALSE AND OLD.completed = TRUE THEN
+        UPDATE students
+        SET completed_activities = completed_activities - 1
+        WHERE student_id = NEW.student_id;
+    END IF;
+END//
+
+DELIMITER ;
+
+
+
+        
+        
+
